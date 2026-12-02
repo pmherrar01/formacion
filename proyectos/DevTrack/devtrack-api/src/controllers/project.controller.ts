@@ -1,18 +1,25 @@
 import prisma from "../prisma";
 import { Request, Response } from 'express';
+import { ZodError } from "zod";
+import { validarId } from "../schemas/id.schema";
+import { createProjectSchema } from "../schemas/createProject.schema";
 
 export const createProject = async (req: Request, res: Response) => {
 
     try {
-            const { name, description } = req.body
+    const datosVAlidados = createProjectSchema.parse(req.body);
     const newProject = await prisma.project.create({
-        data: {
-        name,
-        description
-    }});
+        data: datosVAlidados
+    });
 
     res.status(201).json({mensaje: "projecto creado correctamente", project: newProject})
     } catch (error) {
+        if(error instanceof ZodError){
+            return res.status(400).json({
+                mensaje: "datos de entrada invalidos",
+                errores: error.issues
+            })
+        }
         console.error(error)
         res.status(500).json({mensaje: "error al crear el projecto"})
     }
@@ -23,7 +30,7 @@ export const getProjects = async(req: Request, res: Response) => {
     try {
         const todosLosProjects = await prisma.project.findMany();
 
-        res.status(201).json({mensaje: "listado de todos los projectos: ", projects: todosLosProjects})
+        res.status(200).json({mensaje: "listado de todos los projectos: ", projects: todosLosProjects})
     } catch (error) {
         console.error(error);
         res.status(500).json({mensaje: "error al listar los projectos"})
@@ -33,7 +40,7 @@ export const getProjects = async(req: Request, res: Response) => {
 export const getProjectById = async(req: Request, res:Response) => {
     try {
 
-        const idFormateado = Number(req.params.id);
+        const idFormateado = validarId.parse(req.params.id);
 
         const project = await  prisma.project.findUnique({
             where: {
@@ -43,9 +50,21 @@ export const getProjectById = async(req: Request, res:Response) => {
             }
         });
 
-        res.status(201).json({mensaje: "projecto filtrado por el id: ", project: project})
+        if(project ===  null){
+            return res.status(404).json({
+                mensaje: "no existe ese id de proyecto"
+            })
+        }
+
+        res.status(200).json({mensaje: "projecto filtrado por el id: ", project: project})
 
     } catch (error) {
+        if(error instanceof ZodError){
+            return res.status(400).json({
+                mensaje: "datos invalidos",
+                errores: error.issues
+            })
+        }
         console.error(error);
         res.status(500).json({mensaje: "error al mostrar el projecto filtrnado por id"})
     }

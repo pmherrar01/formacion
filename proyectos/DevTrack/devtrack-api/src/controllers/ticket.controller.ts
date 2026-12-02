@@ -4,6 +4,8 @@ import { createTicketSchema } from "../schemas/ticket.schema";
 import { ZodError } from "zod";
 import { Prisma } from "@prisma/client";
 import { AuthRequest } from "../middlewares/auth.middlewares";
+import { validarId } from "../schemas/id.schema";
+import { statusTicketSchema } from "../schemas/ticket.schema";
 
 export const createTicket = async (req: AuthRequest, res: Response) => {
     try {
@@ -31,21 +33,38 @@ export const createTicket = async (req: AuthRequest, res: Response) => {
 
 export const updateTicketStatus = async (req: Request, res: Response) => {
     try {
-        const idFormateado = Number(req.params.id);
+        const idFormateado = validarId.parse(req.params.id);
 
-        const { status } = req.body;
+        const status  = statusTicketSchema.parse(req.body);
+
+        const ticket = await prisma.ticket.findUnique({
+            where: {
+                id: idFormateado
+            }
+        });
+
+        if(ticket === null){
+            return res.status(404).json({
+                mensaje: "no existe ese id de ticket"
+            })
+        }
 
         const nuevoStadoTicket = await prisma.ticket.update({
             where: {
                 id: idFormateado
-            }, data: {
-                status
-            }
+            }, data: status
+            
         })
 
         res.status(200).json({mensaje: "ticket actualizado", ticket: nuevoStadoTicket})
 
     } catch (error) {
+        if(error instanceof ZodError){
+            return res.status(400).json({
+                mensaje: "fallo en los datos introduccidos",
+                errores: error.issues
+            })
+        }
         console.error(error)
         res.status(500).json({mensaje: "error al actualizar el estado"})
     }

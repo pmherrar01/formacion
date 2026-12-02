@@ -8,3 +8,7 @@ export const createTicketSchema = z.object({
     projectId: z.number().int().positive(),
     assigneeId: z.number().int().positive().optional()
 })
+
+export const statusTicketSchema = z.object({
+    status: z.enum(["TODO", "IN_PROGRESS", "DONE"])
+})
