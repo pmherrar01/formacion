@@ -23,14 +23,12 @@ export const register = async (req: Request, res: Response) => {
     const passwordEncript = await bcrypt.hash(validatedRegister.password, 10);
     const name =  validatedRegister.name;
     const email = validatedRegister.email;
-    const role = validatedRegister.role;
 
     const newUser = await prisma.user.create({
         data: {
             name,
             email,
             password: passwordEncript,
-            role
         }
     })
 
