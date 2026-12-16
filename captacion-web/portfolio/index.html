@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pablo Herrera, webs para negocios</title>
+<meta name="description" content="Hago webs para casas rurales, restaurantes y negocios pequeños de Extremadura. Tres ejemplos que puedes probar desde el móvil.">
+<meta name="theme-color" content="#ffd91a">
+<link rel="preload" href="fonts/familjen-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Familjen;src:url(fonts/familjen-400-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--sol:#ffd91a;--tinta:#14140f;--azul:#1746d1;--blanco:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:18px/1.55 Familjen,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2{font-weight:700;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,7.4vw,92px)}
+h2{font-size:clamp(30px,4.4vw,52px)}
+a{color:inherit}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:8px;background:var(--tinta);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--azul)}
+.btn.linea{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.linea:hover{background:var(--tinta);color:#fff}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.sol{background:var(--sol)}
+.sol header{display:flex;align-items:center;gap:24px;padding:22px 0}
+.sol header b{margin-right:auto;font-size:21px}
+.sol header a{font-weight:600;text-underline-offset:5px}
+.sol .hero{padding:clamp(28px,5vw,70px) 0 0}
+.hero p{font-size:clamp(19px,2vw,23px);line-height:1.4;max-width:44ch;margin:24px 0 28px}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+.abanico{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,40px);align-items:end;margin-top:clamp(36px,5vw,64px);height:clamp(200px,33vw,420px);overflow:hidden}
+.abanico a{display:block;align-self:start;border:clamp(4px,.7vw,9px) solid var(--tinta);border-bottom:0;border-radius:clamp(14px,2.6vw,34px) clamp(14px,2.6vw,34px) 0 0;overflow:hidden;transition:transform .25s}
+.abanico a:nth-child(2){margin-top:clamp(18px,4vw,54px)}
+.abanico a:hover{transform:translateY(-6px)}
+.abanico img{width:100%}
+
+.obras{padding-block:clamp(56px,8vw,110px)}
+.obras>p{max-width:58ch;margin-top:16px}
+.obra{display:grid;grid-template-columns:7fr 5fr;gap:clamp(22px,4vw,60px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.obra:nth-of-type(even){grid-template-columns:5fr 7fr}
+.obra:nth-of-type(even) .foto{order:2}
+.obra .foto{display:block;border-radius:12px;overflow:hidden;border:1px solid #14140f22}
+.obra h3{font-size:clamp(25px,2.8vw,34px);line-height:1.1}
+.obra ul{margin:16px 0 24px;padding-left:20px}
+.obra li{margin-bottom:7px}
+
+.trato{background:var(--azul);color:#fff;padding-block:clamp(56px,8vw,100px)}
+.trato ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,4vw,56px)}
+.trato li{border-top:3px solid var(--sol);padding-top:18px}
+.trato b{display:block;font-size:23px;line-height:1.2;margin-bottom:8px}
+.yo{padding-block:clamp(56px,8vw,110px)}
+.yo .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:start}
+.yo p+p{margin-top:16px}
+.yo .fila{margin-top:26px}
+footer{background:var(--sol);padding-block:24px;font-size:16px}
+@media(max-width:800px){
+ .obra,.obra:nth-of-type(even),.yo .in,.trato ol{grid-template-columns:1fr}
+ .obra:nth-of-type(even) .foto{order:0}
+ .sol header a:not(:last-child){display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.abanico a{transition:none}}
+</style>
+</head>
+<body>
+<div class="sol"><div class="in">
+  <header><b>Pablo Herrera</b><a href="#obras">Ejemplos</a><a href="#contacto">Contacto</a></header>
+  <div class="hero">
+    <h1>Tu negocio, bien contado en el móvil de quien te busca</h1>
+    <p>Soy programador web en Cáceres. Hago webs para casas rurales, restaurantes y negocios pequeños, y arreglo las que se han quedado viejas.</p>
+    <div class="fila"><a class="btn" href="#obras">Probar los ejemplos</a><a class="btn linea" href="#contacto">Hablar conmigo</a></div>
+  </div>
+  <div class="abanico">
+    <a href="casa-rural/"><img src="img/cap-casa-movil.webp" width="390" height="844" alt="Web de casa rural vista en un móvil"></a>
+    <a href="restaurante/"><img src="img/cap-rest-movil.webp" width="390" height="844" alt="Web de restaurante vista en un móvil"></a>
+    <a href="rutas/"><img src="img/cap-rutas-movil.webp" width="390" height="844" alt="Web de rutas guiadas vista en un móvil"></a>
+  </div>
+</div></div>
+
+<main>
+<section class="obras in" id="obras">
+  <h2>Tres webs para trastear</h2>
+  <p>Los negocios son inventados; las webs funcionan de verdad. Ábrelas, cambia las fechas, pide una mesa. Nada de lo que escribas se envía a ningún sitio.</p>
+
+  <article class="obra">
+    <a class="foto" href="casa-rural/"><img src="img/cap-casa.webp" width="1280" height="800" alt="Portada de la web de Casa Tordal" loading="lazy"></a>
+    <div><h3>Casa Tordal, casa rural</h3><ul><li>El precio se calcula solo según noches, fin de semana y temporada.</li><li>La petición llega por WhatsApp con las fechas ya escritas.</li><li>Reserva directa, sin la comisión de los portales.</li></ul><a class="btn" href="casa-rural/">Abrir la casa rural</a></div>
+  </article>
+  <article class="obra">
+    <a class="foto" href="restaurante/"><img src="img/cap-rest.webp" width="1280" height="800" alt="Portada de la web del Mesón Candilejo" loading="lazy"></a>
+    <div><h3>Mesón Candilejo, restaurante</h3><ul><li>Dice si está abierto ahora mismo o cuándo vuelve a abrir.</li><li>Carta que se lee en el móvil, sin descargar un PDF.</li><li>Solo deja pedir mesa en las horas en que hay cocina.</li></ul><a class="btn" href="restaurante/">Abrir el restaurante</a></div>
+  </article>
+  <article class="obra">
+    <a class="foto" href="rutas/"><img src="img/cap-rutas.webp" width="1280" height="800" alt="Portada de la web de Alcotán Rutas" loading="lazy"></a>
+    <div><h3>Alcotán Rutas, actividades y guías</h3><ul><li>Buscador de salidas por tipo y dificultad.</li><li>Cada ruta explica qué llevar, cuánto dura y qué cuesta.</li><li>Sirve igual para piraguas, visitas a fincas o talleres.</li></ul><a class="btn" href="rutas/">Abrir las rutas</a></div>
+  </article>
+</section>
+
+<section class="trato"><div class="in">
+  <h2>Cómo trabajo</h2>
+  <ol>
+    <li><b>Hablamos diez minutos</b>Me cuentas qué te preguntan siempre los clientes. Eso es lo primero que tiene que contestar la web.</li>
+    <li><b>Presupuesto cerrado</b>Sabes lo que cuesta antes de empezar, y qué incluye. El dominio y el alojamiento quedan a tu nombre.</li>
+    <li><b>La ves antes de publicarla</b>Te paso un enlace, me dices qué cambiar y, cuando te guste, se publica.</li>
+  </ol>
+</div></section>
+
+<section class="yo" id="contacto"><div class="in">
+  <h2>Escríbeme o llámame</h2>
+  <div>
+    <p>Me llamo Pablo Manuel Herrera. Estudié Desarrollo de Aplicaciones Web y me dedico a programar: webs, tiendas, aplicaciones y automatizaciones para que un negocio no copie los mismos datos dos veces.</p>
+    <p>Si tu web lleva años sin tocarse o nunca has tenido una, mándame el nombre del negocio y te digo qué haría yo. Si no te hace falta, también te lo digo.</p>
+    <div class="fila"><a class="btn" href="mailto:pablomanuel07hr@gmail.com?subject=Una%20web%20para%20mi%20negocio">pablomanuel07hr@gmail.com</a><a class="btn linea" href="https://wa.me/34605102544">WhatsApp 605 102 544</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">Pablo Manuel Herrera, programador web. Esta página no usa cookies ni guarda datos. La autoría de las fotos está al pie de cada ejemplo.</div></footer>
+</body>
+</html>

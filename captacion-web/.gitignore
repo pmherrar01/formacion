@@ -1,0 +1,8 @@
+envio/contactos.csv
+envio/mensajes/
+envio/enviados.csv
+envio/bajas.txt
+envio/config.ini
+envio/*.tmp
+__pycache__/
+.DS_Store

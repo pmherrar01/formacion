@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alcotán Rutas: a pie, en piragua y de noche</title>
+<meta name="description" content="Web de ejemplo de una empresa de rutas guiadas: buscador de salidas, perfil de cada ruta y reserva por WhatsApp.">
+<meta name="theme-color" content="#0e3b43">
+<link rel="preload" href="../fonts/shoulders-600-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Shoulders;src:url(../fonts/shoulders-600-900.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fonts/barlow-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../fonts/barlow-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--rio:#0e3b43;--hondo:#082429;--teja:#ff7a3d;--claro:#e4f1ef;--tinta:#10282c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--tinta);font:18px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Shoulders,Impact,sans-serif;font-weight:800;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,66px)}
+a{color:inherit}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;background:var(--teja);color:var(--hondo);font:600 18px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff9463}
+:focus-visible{outline:3px solid var(--teja);outline-offset:3px}
+
+.portada{position:relative;isolation:isolate;color:#fff;background:var(--rio);min-height:min(86svh,780px);display:flex;flex-direction:column}
+.portada>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#08242999,#08242926 34%,#082429e6)}
+.portada header{display:flex;align-items:center;gap:26px;padding-block:20px}
+.portada header b{font:800 29px/1 Shoulders,sans-serif;margin-right:auto}
+.portada header a{font-weight:600;text-decoration:none}
+.portada header a:hover{text-decoration:underline;text-underline-offset:5px}
+.portada .txt{margin-top:auto;padding-block:40px 44px;display:grid;grid-template-columns:1fr auto;gap:24px 60px;align-items:end}
+.portada h1{font-size:clamp(56px,10.5vw,138px);font-weight:900;line-height:.86}
+.portada p{font-size:20px;max-width:38ch;margin-top:20px}
+.prox{background:var(--teja);color:var(--hondo)}
+.prox .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:16px;font-weight:600}
+.prox a{margin-left:auto}
+
+.salidas{padding-block:clamp(52px,7vw,96px)}
+.filtros{display:flex;flex-wrap:wrap;gap:18px 40px;margin:28px 0 10px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+legend{float:left;font-weight:600;margin-right:8px}
+.filtros button{min-height:46px;padding:0 16px;border:0;border-radius:4px;background:var(--claro);color:var(--tinta);font:600 17px Barlow,sans-serif;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--rio);color:#fff}
+#cuenta{font-size:16px;color:#4c666a;margin-bottom:12px}
+.ruta{border-top:2px solid var(--rio);padding:26px 0 30px;display:grid;grid-template-columns:5fr 4fr auto;gap:18px clamp(22px,4vw,56px);align-items:center}
+.ruta h3{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
+.ruta svg{width:100%;height:92px;display:block}
+.perfil figcaption{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;margin-top:6px}
+.pago{text-align:right;display:grid;gap:10px;justify-items:end}
+.pago strong{font:800 40px/1 Shoulders,sans-serif}
+.pago span{font-size:16px}
+details{grid-column:1/-1}
+summary{cursor:pointer;font-weight:600;min-height:32px;width:max-content}
+details ul{margin:10px 0 0;padding-left:20px;columns:2;column-gap:50px;max-width:820px}
+details li{margin-bottom:5px;break-inside:avoid}
+.vacio{border-top:2px solid var(--rio);padding:34px 0}
+
+.grupo{display:grid;grid-template-columns:1fr 1fr;background:var(--claro)}
+.grupo img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.grupo>div{padding:clamp(40px,6vw,90px) max(20px,5vw);align-self:center}
+.grupo p{margin-top:16px;max-width:48ch}
+
+.pedir{background:var(--rio);color:#fff;padding-block:clamp(52px,7vw,96px)}
+.pedir .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+label{display:grid;gap:6px;font-weight:600}
+.todo{grid-column:1/-1}
+input,select{width:100%;min-height:52px;padding:0 14px;border:0;border-radius:4px;background:#fff;color:var(--tinta);font:17px Barlow,sans-serif}
+.msj{background:var(--hondo);border-radius:4px;padding:26px}
+.msj h3{font:600 18px/1.3 Barlow,sans-serif;margin-bottom:14px}
+.msj p{white-space:pre-line}
+.msj small{display:block;border-top:1px solid #fff3;margin-top:20px;padding-top:16px;font-size:16px;color:#c9dcda}
+footer{background:var(--hondo);color:#c9dcda;font-size:15px;padding-block:28px}
+footer .in{display:grid;gap:10px}
+footer strong{color:#fff}
+@media(max-width:820px){
+ .portada .txt,.grupo,.pedir .in{grid-template-columns:1fr}
+ .portada header a:not(:last-child){display:none}
+ .ruta{grid-template-columns:1fr}
+ .pago{grid-template-columns:auto 1fr;grid-template-rows:auto;text-align:left;justify-items:start;align-items:center;column-gap:16px}
+ .pago .btn{grid-column:1/-1;width:100%}
+ details ul{columns:1}
+ .prox a{margin-left:0}
+ .portada::after{background:linear-gradient(#08242999,#08242933 30%,#082429f2)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="portada">
+  <img src="../img/monfrague.webp" width="1800" height="1352" alt="Peña del Salto del Gitano sobre el río Tajo, en Monfragüe" fetchpriority="high">
+  <header class="in"><b>Alcotán Rutas</b><a href="#salidas">Salidas</a><a href="#grupos">Grupos</a><a href="#pedir">Reservar</a></header>
+  <div class="in txt">
+    <div><h1>El monte,<br>con quien lo conoce</h1><p>Rutas a pie, en piragua y de noche. Grupos de doce como mucho y guía titulado.</p></div>
+    <a class="btn" href="#salidas">Ver las salidas</a>
+  </div>
+</div>
+<div class="prox"><div class="in"><span id="prox"></span><a href="#pedir" id="proxir">Apuntarme</a></div></div>
+
+<main>
+<section class="salidas in" id="salidas">
+  <h2>¿Qué te apetece?</h2>
+  <div class="filtros">
+    <fieldset data-f="tipo"><legend>Plan</legend><button type="button" data-v="" aria-pressed="true">Todos</button><button type="button" data-v="A pie" aria-pressed="false">A pie</button><button type="button" data-v="Piragua" aria-pressed="false">Piragua</button><button type="button" data-v="De noche" aria-pressed="false">De noche</button></fieldset>
+    <fieldset data-f="nivel"><legend>Esfuerzo</legend><button type="button" data-v="" aria-pressed="true">Cualquiera</button><button type="button" data-v="Suave" aria-pressed="false">Suave</button><button type="button" data-v="Medio" aria-pressed="false">Medio</button><button type="button" data-v="Fuerte" aria-pressed="false">Fuerte</button></fieldset>
+  </div>
+  <p id="cuenta" aria-live="polite"></p>
+  <div id="lista"></div>
+</section>
+
+<section class="grupo" id="grupos">
+  <img src="../img/ruta-grupo.webp" width="1400" height="1050" alt="Grupo remando en kayak por un río tranquilo" loading="lazy">
+  <div><h2>Colegios, empresas y familias</h2><p>Si sois más de ocho montamos la salida el día que os venga bien, también entre semana. Adaptamos el recorrido a quien menos ande.</p><p>Si llueve de verdad, se cambia la fecha y no se cobra nada.</p></div>
+</section>
+
+<section class="pedir" id="pedir"><div class="in">
+  <div><h2>Guarda tu plaza</h2>
+  <form id="f">
+    <label class="todo">Ruta<select id="r"></select></label>
+    <label>Día<select id="d"></select></label>
+    <label>Personas<select id="n"></select></label>
+    <label class="todo">Tu nombre<input id="q" autocomplete="name" placeholder="Nuria"></label>
+    <button class="btn todo">Enviar por WhatsApp</button>
+  </form></div>
+  <div class="msj"><h3>Esto es lo que recibe el guía</h3><p id="m" aria-live="polite"></p><small id="aviso">Es una web de ejemplo: al pulsar el botón no se envía nada.</small></div>
+</div></section>
+</main>
+<footer><div class="in"><p><strong>Web de ejemplo.</strong> Alcotán Rutas no existe: rutas, precios y fechas son inventados. Diseño y programación de Pablo Manuel Herrera. <a href="../">Ver más trabajos</a></p><p>Fotos de Wikimedia Commons, recortadas: <a href="https://commons.wikimedia.org/wiki/File:Salto_del_Gitano,_Monfrag%C3%BCe_01.jpg">Salto del Gitano</a> de Mentxuwiki (CC BY-SA 4.0) y <a href="https://commons.wikimedia.org/wiki/File:06_Caiacs_a_l%27Ebre,_amb_l%27illa_de_Benissanet_al_fons.jpg">kayaks</a> de Enric (CC BY 4.0).</p></div></footer>
+
+<script>
+// dia: 6 sábado, 0 domingo, 5 viernes · cada: semanas entre salidas · alt: alturas para dibujar el perfil
+const R=[
+ {n:'La umbría y el castillo',tipo:'A pie',nivel:'Medio',km:9,h:'4 h',sube:340,p:18,dia:6,cada:1,t:'Subida por bosque cerrado y bajada por la solana. Arriba se ven los buitres por la espalda.',alt:[20,26,40,58,74,88,82,60,44,30,22],ll:['Botas o zapatillas con suela','Agua, litro y medio','Algo de comer para arriba','Prismáticos, si tienes (llevamos tres)']},
+ {n:'Remar hasta la peña',tipo:'Piragua',nivel:'Suave',km:6,h:'3 h',sube:0,p:25,dia:0,cada:1,t:'Agua tranquila, sin corriente. No hace falta haber remado nunca: el primer cuarto de hora es para aprender.',alt:[14,16,14,17,14,16,15,17,14,16,14],ll:['Ropa que se pueda mojar','Calzado que se sujete al pie','Gorra y crema','Chaleco y bidón estanco los ponemos nosotros']},
+ {n:'Estrellas en la dehesa',tipo:'De noche',nivel:'Suave',km:3,h:'2 h 30',sube:40,p:15,dia:5,cada:2,t:'Paseo corto con linterna roja, telescopio y un caldo. Se suspende si está nublado y se avisa esa misma tarde.',alt:[20,22,26,30,32,30,27,24,23,21,20],ll:['Abrigo de verdad, también en mayo','Calzado cómodo','Nada de linternas blancas','El caldo va incluido']},
+ {n:'La cuerda larga',tipo:'A pie',nivel:'Fuerte',km:19,h:'8 h',sube:1050,p:35,dia:6,cada:3,t:'Día entero por la cresta. Para gente que ya anda: el último tramo es de piedra suelta.',alt:[12,30,52,70,64,84,78,96,80,46,14],ll:['Botas de montaña','Comida y dos litros de agua','Cortavientos y guantes','Bastones, muy recomendables']},
+ {n:'Grullas al amanecer',tipo:'A pie',nivel:'Suave',km:4,h:'3 h',sube:60,p:20,dia:0,cada:2,t:'Salimos de noche para estar colocados cuando levantan. Después, café con migas en el pueblo.',alt:[22,24,30,36,34,38,33,30,27,24,22],ll:['Ropa oscura o parda','Silencio hasta que salga el sol','Prismáticos (prestamos)','El desayuno va aparte']}
+];
+const $=s=>document.querySelector(s),eur=n=>n+' €',hoy=new Date();hoy.setHours(0,0,0,0);
+const fechas=(r,k=5)=>{const d=new Date(hoy);d.setDate(d.getDate()+1);while(d.getDay()!==r.dia)d.setDate(d.getDate()+1);if(r.cada>1)d.setDate(d.getDate()+7*(R.indexOf(r)%r.cada));return Array.from({length:k},(_,i)=>{const x=new Date(d);x.setDate(x.getDate()+i*7*r.cada);return x})};
+const larga=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+const perfil=r=>{const p=r.alt.map((a,i)=>[i*30,100-a*.92]);let s='M'+p[0];for(let i=1;i<p.length;i++){const m=(p[i-1][0]+p[i][0])/2;s+=` C${m},${p[i-1][1]} ${m},${p[i][1]} ${p[i]}`}
+ return `<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="${s} L300,100 L0,100Z" fill="${r.tipo==='Piragua'?'#7fc4c6':r.tipo==='De noche'?'#2d4a7a':'#0e3b43'}"/><path d="${s}" fill="none" stroke="#ff7a3d" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`};
+const f={tipo:'',nivel:''};
+function pinta(){
+ const l=R.filter(r=>(!f.tipo||r.tipo===f.tipo)&&(!f.nivel||r.nivel===f.nivel));
+ $('#cuenta').textContent=l.length===1?'1 ruta':l.length+' rutas';
+ $('#lista').innerHTML=l.map(r=>`<article class="ruta"><div><h3>${r.n}</h3><p>${r.t}</p></div><figure class="perfil">${perfil(r)}<figcaption><span>${r.km} km, ${r.h}</span><span>${r.sube?'sube '+r.sube.toLocaleString('es-ES')+' m':'sin cuestas'}</span></figcaption></figure><div class="pago"><strong>${eur(r.p)}</strong><span>${larga(fechas(r,1)[0])}</span><a class="btn" href="#pedir" data-r="${R.indexOf(r)}">Reservar</a></div><details><summary>Qué hay que llevar</summary><ul>${r.ll.map(x=>`<li>${x}</li>`).join('')}</ul></details></article>`).join('')||'<p class="vacio">No tenemos ninguna así ahora mismo. Prueba con otro esfuerzo o escríbenos y la preparamos.</p>';
+}
+document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{const s=b.parentElement;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f[s.dataset.f]=b.dataset.v;pinta()});
+$('#r').innerHTML=R.map((r,i)=>`<option value="${i}">${r.n}</option>`).join('');
+$('#n').innerHTML=Array.from({length:12},(_,i)=>`<option ${i===1?'selected':''}>${i+1}</option>`).join('');
+const dias=()=>$('#d').innerHTML=fechas(R[$('#r').value]).map(d=>`<option>${larga(d)}</option>`).join('');
+const msj=()=>{const r=R[$('#r').value],n=+$('#n').value;$('#m').textContent=`Hola, quería apuntarme a «${r.n}».\n\nDía: ${$('#d').value}\nPersonas: ${n}\nTotal: ${eur(n*r.p)}\nA nombre de ${$('#q').value.trim()||'…'}`};
+$('#r').onchange=()=>{dias();msj()};['#d','#n','#q'].forEach(s=>$(s).oninput=msj);
+const elige=i=>{$('#r').value=i;dias();msj()};
+$('#lista').onclick=e=>{const b=e.target.closest('[data-r]');if(b)elige(b.dataset.r)};
+$('#f').onsubmit=e=>{e.preventDefault();$('#aviso').textContent='Aquí se abriría WhatsApp con este mensaje ya escrito. Como es un ejemplo, no se ha enviado nada.'};
+const pr=R.map((r,i)=>[fechas(r,1)[0],i]).sort((a,b)=>a[0]-b[0])[0];
+$('#prox').textContent=`Próxima salida: ${larga(pr[0])}, «${R[pr[1]].n}»`;$('#proxir').onclick=()=>elige(pr[1]);
+pinta();elige(0);
+</script>
+</body>
+</html>
