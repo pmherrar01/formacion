@@ -29,6 +29,7 @@
 .con-foto:has(.redonda) .izq{top:248px}
 .b{overflow-wrap:anywhere}
 .titulo{margin-top:calc(19px*var(--t));margin-bottom:calc(9px*var(--t));padding:calc(6px*var(--t)) 11px;background:var(--fuerte);color:var(--encima);font-size:calc(16.5px*var(--t));font-weight:700;line-height:1.3}
+.abre-seccion{margin-top:calc(19px*var(--t))}
 .b:first-child{margin-top:0}
 .parrafo{padding-bottom:calc(4px*var(--t));line-height:1.5}
 .punto{display:flex;padding-bottom:calc(2.5px*var(--t))}
@@ -73,6 +74,9 @@ main{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1fr);gap:28
 @media(hover:hover){#papel [data-ir]:hover{outline:2px solid #f0a31c;outline-offset:3px}}
 #medidor{position:absolute;left:-9999px;top:0;width:794px;visibility:hidden;pointer-events:none}
 
+.problema{padding:16px;display:grid;gap:12px;margin-bottom:18px;box-shadow:inset 0 0 0 2px #a3261c}
+.problema h2,.problema p{margin:0}
+.problema h2{font-size:18px;line-height:1.3}
 .grupo{margin:26px 0 10px;font:700 17px/1.3 CVHumana,sans-serif}
 #editor>.grupo:first-child{margin-top:0}
 .carta{background:var(--papel);border-radius:10px;margin-bottom:8px}
