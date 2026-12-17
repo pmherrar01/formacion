@@ -32,6 +32,7 @@ Otra opción sin comandos: subir esta carpeta a Cloudflare Pages o Netlify arras
 Este repositorio es público, así que el currículum no está a la vista: va cifrado en `cv.enc` (AES-256). La clave es el final del enlace, a partir de `#k=`, y no está en ningún archivo del repositorio. El navegador no la envía al servidor.
 
 - Con el enlace completo se ve el currículum. Sin la clave, sale una plantilla vacía.
+- El enlace se copia y se pega, no se escribe a mano: si cambia una sola letra de la clave, no abre. Si eso pasa, la página muestra un recuadro para pegar el mensaje entero.
 - **Quien tenga el enlace completo puede leer el currículum.** No hay que publicarlo ni subirlo al repositorio.
 - `cv.enc` es solo el punto de partida; los cambios no se escriben ahí. Cuando ya haya un PDF descargado desde el editor, se puede borrar y todo lo demás sigue funcionando. El archivo cifrado seguirá en el historial de git.
 

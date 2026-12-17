@@ -100,6 +100,15 @@ const abiertas = new Set();
 
 const deBase64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
+/** Saca la clave de un enlace o de un mensaje entero. Al pasar por un chat, al enlace se le pueden
+    pegar signos o texto al final, o cambiarle los guiones: la clave son siempre 43 caracteres. */
+function claveDe(texto) {
+  let t = texto;
+  try { t = decodeURIComponent(texto); } catch { /* ya venía sin codificar */ }
+  t = t.replace(/[\s\u00ad\u200b-\u200f\u2060\ufeff]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-');
+  return t.match(/[#?&]k=([\w-]{43})/)?.[1] || '';
+}
+
 async function traerOriginal(clave) {
   const r = await fetch('cv.enc', { cache: 'no-cache' });
   if (!r.ok) throw new Error('red');
@@ -113,20 +122,22 @@ const leer = (k) => { try { return localStorage.getItem(k); } catch { return nul
 const leerCV = (k) => { try { return revisar(JSON.parse(localStorage.getItem(k))); } catch { return null; } };
 
 async function abrir() {
-  const delEnlace = new URLSearchParams(location.hash.slice(1)).get('k');
+  const delEnlace = claveDe(location.hash);
   const claves = [...new Set([delEnlace, leer('cv:clave')].filter(Boolean))];
-  let fallo = '';
+  let fallo = location.hash.length > 1 && !delEnlace ? 'Al enlace le falta un trozo.' : '';
   for (const clave of claves) {
     const k = `cv:${clave.slice(0, 8)}`;
     const guardado = leerCV(k);
     try {
       cv = guardado || await traerOriginal(clave);
     } catch (e) {
+      console.error(e);
       fallo ||= e.message === 'red' || e instanceof TypeError
-        ? 'No se ha podido cargar el currículum. Mira si tienes conexión y vuelve a abrir el enlace.'
-        : 'Este enlace no está completo. Pide que te lo manden otra vez y ábrelo entero.';
+        ? 'No se ha podido cargar el currículum. Mira si tienes conexión y recarga la página.'
+        : 'Alguna letra del enlace ha cambiado por el camino.';
       continue;
     }
+    fallo = '';
     hueco = k;
     original = () => traerOriginal(clave);
     try { localStorage.setItem('cv:clave', clave); } catch { /* sin guardado se puede seguir */ }
@@ -557,6 +568,24 @@ function aspecto() {
   ];
 }
 
+// ---------- si el enlace llega mal ----------
+
+let problema = '';
+function pedirEnlace() {
+  const e = h('textarea', { rows: 3, 'data-campo': 'enlace', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'off' });
+  const probar = () => {
+    const clave = claveDe(e.value);
+    if (!clave) { aviso('Ahí no está el enlace entero. Copia el mensaje completo y pégalo otra vez.'); return; }
+    if (location.hash === `#k=${clave}`) location.reload(); else location.hash = `k=${clave}`; // al cambiar se recarga sola
+  };
+  return h('div', { class: 'carta problema', role: 'alert' },
+    h('h2', null, 'No se ha abierto tu currículum'),
+    h('p', null, problema),
+    h('label', null, h('span', null, 'Pega aquí el enlace'),
+      h('small', null, 'Copia el mensaje entero donde te lo mandaron y pégalo. No lo escribas a mano.'), e),
+    h('div', { class: 'acciones' }, boton('Abrir mi currículum', 'pri', probar), boton('Abrir un PDF hecho aquí', 'suave', () => $('#elige-pdf').click())));
+}
+
 // ---------- dibujar el editor ----------
 
 function dibujar() {
@@ -571,6 +600,7 @@ function dibujar() {
   };
 
   editor.replaceChildren(...[
+    ...(problema ? [pedirEnlace()] : []),
     carta('inicio', 'Nombre y foto', () => [
       campo(cv, 'nombre', 'nombre', 'Nombre y apellidos'),
       campo(cv, 'puesto', 'puesto', 'Frase debajo del nombre', { pista: 'Si no la quieres, déjala vacía.', ej: 'Ventas y atención al cliente' }),
@@ -651,6 +681,7 @@ async function abrirPDF(archivo) {
     aviso('Ese PDF no se puede abrir aquí. Solo sirven los que se descargan desde esta página.');
     return;
   }
+  problema = '';
   cambiar(() => { cv = revisar(d); });
   aviso('Currículum abierto.', 'Deshacer', deshacer);
 }
@@ -666,10 +697,9 @@ function alElegirArchivo(id, fn) {
 }
 
 (async () => {
-  const fallo = await abrir();
+  problema = await abrir();
   dibujar();
   pintar();
-  if (fallo) aviso(fallo, '', null, 20);
 
   alElegirArchivo('#elige-foto', ponerFoto);
   alElegirArchivo('#elige-pdf', abrirPDF);
