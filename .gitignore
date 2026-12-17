@@ -3,3 +3,8 @@
 /src/generated/prisma
 
 node_modules/
+
+# Documentos privados: este repositorio es público
+cv/cv_n/
+para-el-mac/
+para-el-mac.zip
