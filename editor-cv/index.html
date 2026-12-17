@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- La página no puede hablar con ningún servidor que no sea el suyo: lo que se escribe no sale del navegador. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Editor de currículum</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="datos.js" defer></script>
+<script src="hoja.js" defer></script>
+<script src="pdf.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body data-vista="editar">
+<header class="barra">
+  <h1>Tu currículum</h1>
+  <p id="estado" role="status"></p>
+  <button type="button" id="deshacer" disabled>Deshacer</button>
+  <button type="button" class="pri" data-bajar>Descargar PDF</button>
+</header>
+
+<main>
+  <div id="editor" aria-label="Datos del currículum"></div>
+  <section id="vista" aria-label="Así queda">
+    <p class="pista">Toca cualquier parte de la hoja para cambiarla. <span id="paginas"></span></p>
+    <div id="papel"></div>
+  </section>
+</main>
+
+<nav class="pie" aria-label="Cambiar de vista">
+  <div class="dos">
+    <button type="button" data-ver="editar" aria-pressed="true">Editar</button>
+    <button type="button" data-ver="hoja" aria-pressed="false">Ver hoja</button>
+  </div>
+  <button type="button" class="pri" data-bajar>Descargar PDF</button>
+</nav>
+
+<div id="aviso" role="status" aria-live="polite" hidden><span></span><button type="button"></button></div>
+<div id="medidor" aria-hidden="true"></div>
+<input type="file" id="elige-foto" accept="image/*" hidden>
+<input type="file" id="elige-pdf" accept="application/pdf,.pdf" hidden>
+<noscript>Para usar el editor hay que tener activado JavaScript.</noscript>
+</body>
+</html>
