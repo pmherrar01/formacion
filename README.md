@@ -7,7 +7,7 @@ Proyectos de aprendizaje y herramientas propias.
 | Carpeta | Qué es | Cómo se abre |
 |---|---|---|
 | [`editor-cv/`](editor-cv/README.md) | Página para editar un currículum y descargarlo en PDF | https://pmherrar01.github.io/formacion/ |
-| [`captacion-web/`](captacion-web/README.md) | Portfolio con tres webs de ejemplo y programa de envío de correos para Mac | Doble clic en `captacion-web/portfolio/index.html` |
+| [`captacion-web/`](captacion-web/README.md) | Portfolio con tres webs de ejemplo y programa de envío de correos para Mac | `python3 -m http.server 8000 -d captacion-web/portfolio` y entrar en http://localhost:8000 |
 | `cv/` | Currículum de Pablo y lista de empresas y ofertas | Doble clic en el PDF |
 | `proyectos/DevTrack/` | API con Express y Prisma, y web con React | `npm install` y `npm run dev` en cada una de sus dos carpetas |
 | `proyectos/helpdesk/` | API con Spring Boot y web con React | `npm install` y `npm run dev` en `frontend-helpdesk` |
