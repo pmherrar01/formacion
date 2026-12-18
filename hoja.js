@@ -95,7 +95,7 @@ function trozos(sec) {
     return e;
   };
   const punto = (linea, ir) => {
-    const texto = linea.replace(/^[•·*–-]+\s*/, ''); // por si se pega una lista con sus propios puntos
+    const texto = linea.replace(/^(?:[•·*–-]\s*)+/, ''); // por si se pega una lista con sus propios puntos
     const e = crea('div', 'punto');
     e.append(crea('span', 'bola', '•'), crea('span', 'tx', texto));
     pon(e, ir);
